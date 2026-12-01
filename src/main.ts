@@ -1,16 +1,12 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+const app = await NestFactory.create(AppModule);
 
-  app.enableCors();
+app.enableCors();
 
-  const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3000;
 
-  await app.listen(port, '0.0.0.0');
+await app.listen(port, '0.0.0.0');
 
-  console.log(`Application running on port ${port}`);
-}
-
-void bootstrap();
+console.log(`Application running on port ${port}`);
